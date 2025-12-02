@@ -12,23 +12,30 @@
     <div class="container mt-4">
         <h1 class="mb-4">Detalle de Canción</h1>
         
-        <div class="mb-3">
-            <!-- BOTÓN PARA ELIMINAR CANCIÓN -->
-            <form action="/canciones/eliminar/${cancion.id}" method="POST" style="display: inline;">
-                <input type="hidden" name="_method" value="delete" />
+        <!-- Botón para Editar Canción (NUEVO) -->
+        <div class="mt-3 mb-3">
+            <a href="/canciones/formulario/editar/${cancion.id}" 
+               class="btn btn-warning me-2">Editar Canción</a>
+            
+            <!-- Botón Eliminar -->
+            <form action="/canciones/${cancion.id}/eliminar" 
+                  method="post" 
+                  style="display: inline;">
                 <button type="submit" class="btn btn-danger" 
-                        onclick="return confirm('¿Estás seguro de que quieres eliminar la canción \'${cancion.titulo}\' de ${cancion.artista}?')">
-                    Eliminar Canción
+                        onclick="return confirm('¿Estás seguro de eliminar esta canción?')">
+                    Eliminar
                 </button>
             </form>
         </div>
         
+        <!-- Detalles de la Canción -->
         <div class="card">
             <div class="card-body">
                 <h5 class="card-title">${cancion.titulo}</h5>
                 <div class="row">
                     <div class="col-md-6">
-                        <p><strong>Artista:</strong> ${cancion.artista}</p>
+                        <!-- CORRECCIÓN AQUÍ: usar cancion.artista.nombre -->
+                        <p><strong>Artista:</strong> ${cancion.artista.nombre}</p>
                         <p><strong>Álbum:</strong> ${cancion.album}</p>
                         <p><strong>Género:</strong> ${cancion.genero}</p>
                     </div>
@@ -45,6 +52,7 @@
             </div>
         </div>
         
+        <!-- Botón para volver -->
         <div class="mt-3">
             <a href="/canciones" class="btn btn-secondary">
                 Volver a lista de canciones

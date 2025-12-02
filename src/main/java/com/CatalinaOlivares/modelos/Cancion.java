@@ -65,7 +65,9 @@ public class Cancion {
         this.id = id; 
     }
     
-    public String getTitulo() { return titulo; }
+    public String getTitulo() { 
+        return titulo; 
+    }
 
     public void setTitulo(String titulo) { 
         this.titulo = titulo; 
