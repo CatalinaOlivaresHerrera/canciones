@@ -55,7 +55,7 @@ public class ControladorCanciones {
     public String procesarAgregarCancion(
             @Valid @ModelAttribute("cancion") Cancion cancion,
             BindingResult result,
-            @RequestParam("artistaId") Long artistaId, 
+            @RequestParam("artista_id") Long artistaId, 
             Model model) {
         
         if (result.hasErrors()) {
@@ -66,6 +66,7 @@ public class ControladorCanciones {
         Artista artista = servicioArtistas.obtenerArtistaPorId(artistaId);
         cancion.setArtista(artista);
         
+        System.out.println(artistaId);
         servicioCanciones.agregarCancion(cancion);
         return "redirect:/canciones";
     }

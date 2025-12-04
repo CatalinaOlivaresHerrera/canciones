@@ -23,7 +23,7 @@
                     
                     <div class="mb-3">
                         <label class="form-label">Artista:</label>
-                        <select name="artistaId" class="form-control" required>
+                        <select name="artista_id" class="form-control" required>
                             <option value="">Selecciona un artista</option>
                             <c:forEach var="artista" items="${artistas}">
                                 <option value="${artista.id}">${artista.nombre} ${artista.apellido}</option>
